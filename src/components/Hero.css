@@ -1,0 +1,174 @@
+
+.hero {
+  min-height: 90vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 70px 8%;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 75% 50%,
+      #422015 0%,
+      #1c0d09 38%,
+      #0c0807 80%
+    );
+  color: #f8eee2;
+}
+
+.hero-content {
+  width: 50%;
+  z-index: 2;
+}
+
+.hero-tag {
+  color: #c99b5b;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 6vw, 88px);
+  line-height: 1.05;
+  font-weight: 400;
+  margin: 0;
+}
+
+.hero h1 span {
+  color: #c99b5b;
+  font-style: italic;
+}
+
+.hero-description {
+  max-width: 420px;
+  color: #b9aaa0;
+  line-height: 1.8;
+  margin: 25px 0;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 15px 25px;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.primary-btn {
+  background: #c99b5b;
+  color: #160d08;
+  border: 1px solid #c99b5b;
+}
+
+.primary-btn:hover {
+  background: #e1b977;
+  transform: translateY(-3px);
+}
+
+.secondary-btn {
+  background: transparent;
+  color: #f8eee2;
+  border: 1px solid #80654b;
+}
+
+.secondary-btn:hover {
+  background: #c99b5b;
+  color: #160d08;
+  transform: translateY(-3px);
+}
+
+.hero-rating {
+  margin-top: 35px;
+}
+
+.hero-rating span {
+  color: #d6a45e;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.hero-rating p {
+  color: #806c5b;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.hero-visual {
+  width: 50%;
+  height: 500px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #9b4c1d;
+  filter: blur(110px);
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.hero-visual canvas {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-bottom-text {
+  position: absolute;
+  bottom: 25px;
+  left: 8%;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #806c5b;
+}
+
+.hero-side-text {
+  position: absolute;
+  right: 25px;
+  top: 50%;
+  writing-mode: vertical-rl;
+  color: #806c5b;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding: 90px 7% 65px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-content,
+  .hero-visual {
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-size: 55px;
+  }
+
+  .hero-visual {
+    height: 350px;
+  }
+
+  .hero-side-text {
+    display: none;
+  }
+}

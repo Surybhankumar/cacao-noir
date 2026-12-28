@@ -1,0 +1,131 @@
+
+.testimonials-section {
+  position: relative;
+  padding: 120px 10%;
+  background: #0c0807;
+  color: #f8eee2;
+  text-align: center;
+  overflow: hidden;
+}
+
+.testimonials-heading > p {
+  color: #c99b5b;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.testimonials-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 5vw, 65px);
+  line-height: 1.15;
+  font-weight: 400;
+}
+
+.testimonials-heading h2 span {
+  color: #c99b5b;
+  font-style: italic;
+}
+
+.testimonials-content {
+  max-width: 750px;
+  margin: 65px auto 45px;
+  padding: 50px 30px;
+  border-top: 1px solid rgba(201, 155, 91, 0.25);
+  border-bottom: 1px solid rgba(201, 155, 91, 0.25);
+}
+
+.review-stars {
+  color: #c99b5b;
+  letter-spacing: 7px;
+  font-size: 16px;
+}
+
+.review-quote-mark {
+  display: block;
+  color: #c99b5b;
+  font-family: Georgia, serif;
+  font-size: 80px;
+  height: 75px;
+  margin-top: 15px;
+}
+
+.review-quote {
+  color: #e5d5c6;
+  font-family: Georgia, serif;
+  font-size: clamp(20px, 2.5vw, 28px);
+  line-height: 1.7;
+  min-height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.review-author {
+  margin-top: 25px;
+}
+
+.review-author h3 {
+  color: #c99b5b;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.review-author p {
+  color: #88786e;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.review-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 35px;
+}
+
+.review-controls button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(201, 155, 91, 0.5);
+  background: transparent;
+  color: #c99b5b;
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.review-controls button:hover {
+  background: #c99b5b;
+  color: #0c0807;
+}
+
+.review-controls span {
+  color: #a99583;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.testimonials-footer {
+  color: #76665c;
+  font-size: 9px;
+  letter-spacing: 4px;
+  margin-top: 55px;
+}
+
+@media (max-width: 600px) {
+  .testimonials-section {
+    padding: 85px 6%;
+  }
+
+  .testimonials-content {
+    padding: 40px 10px;
+  }
+
+  .review-quote {
+    min-height: 190px;
+  }
+}
