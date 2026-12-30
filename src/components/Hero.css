@@ -65,6 +65,11 @@
 }
 
 .primary-btn {
+  text-decoration: none;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
   background: #c99b5b;
   color: #160d08;
   border: 1px solid #c99b5b;
@@ -76,12 +81,18 @@
 }
 
 .secondary-btn {
+  text-decoration: none;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
   background: transparent;
   color: #f8eee2;
   border: 1px solid #80654b;
 }
 
 .secondary-btn:hover {
+  
   background: #c99b5b;
   color: #160d08;
   transform: translateY(-3px);
@@ -154,6 +165,15 @@
     flex-direction: column;
     align-items: flex-start;
   }
+  .primary-btn span,
+.secondary-btn span {
+  transition: transform 0.3s ease;
+}
+
+.primary-btn:hover span,
+.secondary-btn:hover span {
+  transform: translate(3px, -3px);
+}
 
   .hero-content,
   .hero-visual {
@@ -171,4 +191,16 @@
   .hero-side-text {
     display: none;
   }
+}
+
+.hero-three-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hero-three-container canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
 }

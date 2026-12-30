@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Story from "./components/Story";
@@ -8,15 +10,21 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
 function App() {
+  const [enquiry, setEnquiry] = useState(null);
+
   return (
     <>
       <Navbar />
       <Hero />
       <Story />
       <Ingredients />
-      <ProductSection />
+
+      <ProductSection onEnquire={setEnquiry} />
+
       <Testimonials />
-      <Contact />
+
+      <Contact enquiry={enquiry} />
+
       <Footer />
     </>
   );

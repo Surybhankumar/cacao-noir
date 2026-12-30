@@ -1,13 +1,19 @@
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useEffect, useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./Contact.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function Contact() {
+const SERVICE_ID = "service_cuqbuvh";
+const TEMPLATE_ID = "template_x1kgnku";
+const PUBLIC_KEY = "MSENY1UY5OpqEqa_A";
+
+function Contact({ enquiry }) {
   const sectionRef = useRef(null);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -15,6 +21,7 @@ function Contact() {
   });
 
   const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -34,25 +41,70 @@ function Contact() {
     return () => ctx.revert();
   }, []);
 
+  useEffect(() => {
+    if (enquiry) {
+      setFormData((prev) => ({
+        ...prev,
+        message: `Product: ${enquiry.product}
+Quantity: ${enquiry.quantity}
+Unit Price: ₹${enquiry.price}
+Total Price: ₹${enquiry.total}
+
+I would like to enquire about this product.`,
+      }));
+
+      setStatus("");
+    }
+  }, [enquiry]);
+
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setSending(true);
+    setStatus("");
 
-    setStatus(
-      "Your enquiry form is ready! Connect an email service to receive submissions."
-    );
+    const templateParams = {
+      customer_name: formData.name,
+      customer_email: formData.email,
 
-    setFormData({
-      name: "",
-      email: "",
-      message: "",
-    });
+      product_name: enquiry?.product || "General Enquiry",
+      quantity: enquiry?.quantity || "N/A",
+      unit_price: enquiry?.price || "N/A",
+      total_price: enquiry?.total || "N/A",
+
+      message: formData.message,
+    };
+
+    try {
+      await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        templateParams,
+        PUBLIC_KEY
+      );
+
+      setStatus("Thank you! Your enquiry has been sent successfully.");
+
+      setFormData({
+        name: "",
+        email: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+
+      setStatus(
+        "Unable to send your enquiry. Please try again."
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -81,6 +133,7 @@ function Contact() {
         <form className="contact-form" onSubmit={handleSubmit}>
           <div className="form-group">
             <label htmlFor="name">YOUR NAME</label>
+
             <input
               id="name"
               name="name"
@@ -94,6 +147,7 @@ function Contact() {
 
           <div className="form-group">
             <label htmlFor="email">EMAIL ADDRESS</label>
+
             <input
               id="email"
               name="email"
@@ -107,6 +161,7 @@ function Contact() {
 
           <div className="form-group">
             <label htmlFor="message">YOUR MESSAGE</label>
+
             <textarea
               id="message"
               name="message"
@@ -118,12 +173,19 @@ function Contact() {
             />
           </div>
 
-          <button type="submit" className="contact-submit">
-            SEND YOUR ENQUIRY <span>↗</span>
+          <button
+            type="submit"
+            className="contact-submit"
+            disabled={sending}
+          >
+            {sending ? "SENDING..." : "SEND YOUR ENQUIRY"}
+            {!sending && <span> →</span>}
           </button>
 
           {status && (
-            <p className="contact-status">{status}</p>
+            <p className="contact-status" role="status">
+              {status}
+            </p>
           )}
         </form>
       </div>

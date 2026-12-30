@@ -1,12 +1,21 @@
-
-import { useLayoutEffect, useRef } from "react";
-import { Canvas } from "@react-three/fiber";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, } from "react";
 import gsap from "gsap";
 import "./Hero.css";
-import Chocolate3D from "./Chocolate3D";
+
+const Hero3D = lazy(() => import("./Hero3D"));
+
 
 function Hero() {
   const heroRef = useRef(null);
+  const [show3D, setShow3D] = useState(false);
+
+useEffect(() => {
+  const timer = setTimeout(() => {
+    setShow3D(true);
+  }, 800);
+
+  return () => clearTimeout(timer);
+}, []);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -78,14 +87,14 @@ function Hero() {
         </p>
 
         <div className="hero-buttons">
-          <button className="primary-btn">
-            Explore Collection
-          </button>
+         <a href="#collection" className="primary-btn">
+          Explore Collection <span>↗</span>
+          </a>
 
-          <button className="secondary-btn">
-            Our Story
-          </button>
-        </div>
+           <a href="#story" className="secondary-btn">
+              Our Story <span>↗</span>
+               </a>
+              </div>
 
         <div className="hero-rating">
           <span>✦ ✦ ✦ ✦ ✦</span>
@@ -96,23 +105,15 @@ function Hero() {
       <div className="hero-visual">
         <div className="hero-glow"></div>
 
-        <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
-          <ambientLight intensity={0.5} />
+       <div className="hero-visual">
+  <div className="hero-glow"></div>
 
-          <directionalLight
-            position={[3, 4, 5]}
-            intensity={1.5}
-            color="#ffe1b5"
-          />
-
-          <pointLight
-            position={[-3, 2, -2]}
-            color="#d69b48"
-            intensity={4}
-          />
-
-          <Chocolate3D />
-        </Canvas>
+  {show3D && (
+    <Suspense fallback={null}>
+      <Hero3D />
+    </Suspense>
+  )}
+</div>
       </div>
 
       <div className="hero-bottom-text">
